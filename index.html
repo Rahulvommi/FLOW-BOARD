@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flowboard | Task Manager</title>
+    <meta name="description" content="An enterprise-grade task management and productivity dashboard with filtering, sorting, priorities, categories and local persistence." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="image/png" href="logo.png">
+</head>
+<body>
+    <div id="loader">
+
+        <div class="loader-content">
+    
+            <div class="loader-logo">
+
+                𝒇𝒃
+            
+            </div>
+    
+            <h1>Flowboard</h1>
+    
+            <p>Loading Dashboard...</p>
+    
+        </div>
+    
+    </div>
+  <!-- ============== APP SHELL ============== -->
+  <div class="app">
+    <!-- Background decorative blobs -->
+    <div class="bg-blob bg-blob--one" aria-hidden="true"></div>
+    <div class="bg-blob bg-blob--two" aria-hidden="true"></div>
+
+    <!-- ============== HEADER ============== -->
+    <header class="header glass">
+      <div class="header__brand">
+        <div class="logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 11l3 3L22 4" />
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="header__title">Flowboard</h1>
+          <p class="header__subtitle" id="welcomeUser">
+            Task Management & Productivity Dashboard
+            </p>
+        </div>
+      </div>
+
+      <div class="header__actions">
+        <button id="themeToggle" class="icon-btn" aria-label="Toggle theme" title="Toggle theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <div class="profile-card">
+
+            <div class="profile-avatar" id="profileAvatar">
+    
+                R
+    
+            </div>
+    
+            <div class="profile-info">
+    
+                <h4 id="profileName">
+    
+                    Rahul
+    
+                </h4>
+    
+                <span>
+    
+                    <span class="online-dot"></span>
+    
+                    Online
+    
+                </span>
+    
+            </div>
+    
+        </div>
+        <button id="logoutBtn" class="logout-btn">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Logout
+        </button>
+      </div>
+    </header>
+
+    <!-- ============== STATS ============== -->
+    <section class="stats" aria-label="Productivity statistics">
+      <article class="stat-card glass">
+        <div class="stat-card__icon stat-card__icon--blue">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11H5a2 2 0 0 0-2 2v7h18v-7a2 2 0 0 0-2-2h-4"/><path d="M9 11V5a3 3 0 0 1 6 0v6"/></svg>
+        </div>
+        <div>
+          <p class="stat-card__label">Total Tasks</p>
+          <p class="stat-card__value" id="statTotal">0</p>
+        </div>
+      </article>
+
+      <article class="stat-card glass">
+        <div class="stat-card__icon stat-card__icon--amber">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        </div>
+        <div>
+          <p class="stat-card__label">In Progress</p>
+          <p class="stat-card__value" id="statActive">0</p>
+        </div>
+      </article>
+
+      <article class="stat-card glass">
+        <div class="stat-card__icon stat-card__icon--green">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4 12 14.01l-3-3"/></svg>
+        </div>
+        <div>
+          <p class="stat-card__label">Completed</p>
+          <p class="stat-card__value" id="statDone">0</p>
+        </div>
+      </article>
+
+      <article class="stat-card glass stat-card--wide">
+        <div style="flex:1;width:100%">
+          <div class="stat-card__progress-head">
+            <p class="stat-card__label">Progress</p>
+            <p class="stat-card__value stat-card__value--sm" id="statPercent">0%</p>
+          </div>
+          <div class="progress">
+            <div class="progress__bar" id="progressBar" style="width:0%"></div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ============== ADD TASK ============== -->
+    <section class="panel glass" aria-label="Create a new task">
+      <h2 class="panel__title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+        Add a new task
+      </h2>
+
+      <form id="taskForm" class="task-form" autocomplete="off" novalidate>
+        <div class="form-row form-row--main">
+          <input id="taskTitle" type="text" placeholder="What needs to be done?" required maxlength="120" />
+        </div>
+
+        <div class="form-row">
+          <select id="taskPriority" aria-label="Priority">
+            <option value="low">Low priority</option>
+            <option value="medium" selected>Medium priority</option>
+            <option value="high">High priority</option>
+          </select>
+
+          <select id="taskCategory" aria-label="Category">
+            <option value="work">Work</option>
+            <option value="personal">Personal</option>
+            <option value="ideas">Ideas</option>
+          </select>
+
+          <input id="taskDueDate" type="date" aria-label="Due date" />
+
+          <button type="submit" class="btn btn--primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+            Add Task
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ============== FILTERS ============== -->
+    <section class="panel glass filters-panel" aria-label="Filter and sort tasks">
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="searchInput" type="search" placeholder="Search tasks..." />
+      </div>
+
+      <div class="filter-group">
+        <select id="filterPriority" aria-label="Filter by priority">
+          <option value="all">All priorities</option>
+          <option value="high">High</option>
+          <option value="medium">Medium</option>
+          <option value="low">Low</option>
+        </select>
+
+        <select id="filterCategory" aria-label="Filter by category">
+          <option value="all">All categories</option>
+          <option value="work">Work</option>
+          <option value="personal">Personal</option>
+          <option value="ideas">Ideas</option>
+        </select>
+
+        <select id="sortBy" aria-label="Sort by">
+          <option value="created">Newest first</option>
+          <option value="priority">By priority</option>
+          <option value="due">By due date</option>
+        </select>
+      </div>
+
+      <div class="tabs" role="tablist">
+
+        <button class="tab is-active" data-filter="all">
+            All (<span id="countAll">0</span>)
+        </button>
+        
+        <button class="tab" data-filter="active">
+            Active (<span id="countActive">0</span>)
+        </button>
+        
+        <button class="tab" data-filter="completed">
+            Completed (<span id="countCompleted">0</span>)
+        </button>
+
+        <button
+            id="clearAllBtn"
+            class="btn-clear">
+    
+            🗑 Clear All
+    
+        </button>
+    
+    </div>
+    </section>
+
+    <!-- ============== TASK LIST ============== -->
+    <section class="tasks" aria-label="Task list">
+      <ul id="taskList" class="task-list"></ul>
+
+      <!-- Empty State -->
+      <div id="emptyState" class="empty glass" hidden>
+
+        <div class="empty__illustration">
+    
+            📋
+    
+        </div>
+    
+        <h3 class="empty__title">
+    
+            No Tasks Found
+    
+        </h3>
+    
+        <p class="empty__text">
+    
+            Start organizing your work by creating your first task.
+    
+        </p>
+    
+        <button
+            id="firstTaskBtn"
+            class="btn btn--primary">
+    
+            + Create Your First Task
+    
+        </button>
+    
+    </div>
+    </section>
+
+    <!-- ============== FOOTER ============== -->
+   <footer class="footer">
+
+    <h3>Flowboard © <span id="year"></span></h3>
+
+    <p>Designed & Developed by <strong>Rahul</strong></p>
+
+</footer>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <!-- ================= DELETE MODAL ================= -->
+
+<div id="deleteModal" class="modal-overlay">
+
+    <div class="modal-box">
+
+        <div class="modal-icon">
+            🗑
+        </div>
+
+        <h2>Delete All Tasks?</h2>
+
+        <p>
+            This action cannot be undone.
+            All your tasks will be permanently deleted.
+        </p>
+
+        <div class="modal-buttons">
+
+            <button
+                id="cancelDelete"
+                class="btn-cancel">
+
+                Cancel
+
+            </button>
+
+            <button
+                id="confirmDelete"
+                class="btn-delete">
+
+                Delete
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flowboard Login</title>
+
+    <link rel="stylesheet" href="login.css">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="icon" type="image/png" href="logo.png">
+</head>
+<body>
+
+<div class="background-glow"></div>
+
+<div class="login-container">
+
+    <div class="logo-box">
+
+        <div class="logo-icon">
+            <i class="fa-solid fa-square-check"></i>
+        </div>
+
+        <div>
+
+            <h1>Flowboard</h1>
+
+            <p>Task Management & Productivity Dashboard</p>
+
+        </div>
+
+    </div>
+
+    <div class="form-box">
+
+        <h2>Welcome Back 👋</h2>
+
+        <p class="subtitle">
+            Sign in to continue managing your tasks.
+        </p>
+
+        <div id="loginSection">
+
+            <form id="loginForm">
+            
+            <div class="input-box">
+            
+            <i class="fa-solid fa-user"></i>
+            
+            <input
+            type="text"
+            id="loginUsername"
+            placeholder="Username"
+            required>
+            
+            </div>
+            
+            <div class="input-box">
+            
+            <i class="fa-solid fa-lock"></i>
+            
+            <input
+            type="password"
+            id="loginPassword"
+            placeholder="Password"
+            required>
+            
+            </div>
+            
+            <button
+            type="submit"
+            class="login-btn">
+            
+            Login
+            
+            </button>
+            
+            </form>
+            
+            <p class="switch-text">
+            
+            Don't have an account?
+            
+            <a href="#" id="showRegister">
+            
+            Create Account
+            
+            </a>
+            
+            </p>
+            
+            </div>
+            
+            <div id="registerSection" style="display:none;">
+            
+            <form id="registerForm">
+            
+            <div class="input-box">
+            
+            <i class="fa-solid fa-user"></i>
+            
+            <input
+            type="text"
+            id="registerUsername"
+            placeholder="Username"
+            required>
+            
+            </div>
+            
+            <div class="input-box">
+            
+            <i class="fa-solid fa-envelope"></i>
+            
+            <input
+            type="email"
+            id="registerEmail"
+            placeholder="Email"
+            required>
+            
+            </div>
+            
+            <div class="input-box">
+            
+            <i class="fa-solid fa-lock"></i>
+            
+            <input
+            type="password"
+            id="registerPassword"
+            placeholder="Password"
+            required>
+            
+            </div>
+            
+            <div class="input-box">
+            
+            <i class="fa-solid fa-lock"></i>
+            
+            <input
+            type="password"
+            id="confirmPassword"
+            placeholder="Confirm Password"
+            required>
+            
+            </div>
+            
+            <button
+            type="submit"
+            class="login-btn">
+            
+            Create Account
+            
+            </button>
+            
+            </form>
+            
+            <p class="switch-text">
+            
+            Already have an account?
+            
+            <a href="#" id="showLogin">
+            
+            Login
+            
+            </a>
+            
+            </p>
+            
+            </div>
+
+    </div>
+
+</div>
+
+<script src="auth.js"></script>
+
+</body>
+</html>
